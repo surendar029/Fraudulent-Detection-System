@@ -1,0 +1,44 @@
+server:
+  port: 8084
+
+spring:
+  application:
+    name: fraud-detection-service
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/fraud_db
+    username: postgres
+    password: postgres
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+fraud:
+  thresholds:
+    flag: 40
+    block: 70
+  probation:
+    min-tx-count: 5
+    min-account-age-days: 7
+  circuit-breaker:
+    window-minutes: 60
+    max-flags: 3
+    max-blocks: 2
+  internal:
+    service-key: ${FRAUD_SERVICE_KEY:bankflow-internal-fraud-key-dev}
+
+jwt:
+  secret: ${JWT_SECRET:V5qP9kL2xN8rJ4mT7wY3eH6aF1zC0dRsQ8uB5gNvLpX9cMk2tHy7fJe4iAoW6nZd}
+
+eureka:
+  instance:
+    prefer-ip-address: true
+  client:
+    service-url:
+      defaultZone: ${EUREKA_URI:http://localhost:8761/eureka/}
